@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clickeez Collection Tracker</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="topbar" style="background: linear-gradient(135deg, #c6318f, #7c5cff);">
+    <div class="inner">
+      <h1>📋 Clickeez Collection Tracker</h1>
+      <p class="sub">Track what we have, what's missing, and what's spare to trade.</p>
+    </div>
+  </header>
+
+  <main>
+    <div id="collection-switcher"></div>
+    <div class="overall-box" id="overall-box"></div>
+
+    <div class="series-grid" id="series-grid"></div>
+
+    <div id="collections-panel"></div>
+
+    <div class="note-banner" style="margin-top: 2rem;">
+      Each tracker's character list was transcribed from fan-photographed collector's guides
+      (Goliath doesn't publish these online) — see <a href="collection-sheets/SOURCES.md">collection-sheets/SOURCES.md</a>
+      for sources. A few names may have small typos — open a tracker and check the "view original guide" link if something looks off.
+    </div>
+  </main>
+
+  <footer class="page-footer">
+    <span>Data is stored only in this browser, on this device.</span>
+  </footer>
+
+  <script src="data/manifest.js"></script>
+  <script src="data/series3.js"></script>
+  <script src="data/hello-kitty.js"></script>
+  <script src="data/care-bears.js"></script>
+  <script src="data/winter-holiday.js"></script>
+  <script src="assets/storage.js"></script>
+  <script src="assets/collections.js"></script>
+  <script src="assets/dashboard.js"></script>
+  <script>
+    renderCollectionSwitcher('collection-switcher');
+    renderCollectionsPanel('collections-panel');
+    if (location.hash === '#collections') {
+      document.getElementById('collections-panel').scrollIntoView();
+    }
+  </script>
+</body>
+</html>

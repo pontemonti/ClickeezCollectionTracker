@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hello Kitty &amp; Friends – Clickeez Tracker</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-series="hello-kitty">
+  <header class="topbar">
+    <div class="inner">
+      <a class="back" href="index.html">&larr; All trackers</a>
+      <h1>🎀 Hello Kitty &amp; Friends</h1>
+      <p class="sub">31 characters plus 5 bonus charms</p>
+      <div id="topbar-stats"></div>
+    </div>
+  </header>
+
+  <main>
+    <div id="collection-switcher"></div>
+    <div id="readonly-banner"></div>
+    <div class="note-banner">
+      Transcribed from a scan of the collector's guide insert —
+      <a id="guide-link" href="#" target="_blank" rel="noopener">view the original scan</a>.
+      Spot a typo? Edit <code>data/hello-kitty.js</code>.
+    </div>
+    <div id="summary"></div>
+    <div id="sections"></div>
+    <div id="charms-section"></div>
+    <div id="packs-section"></div>
+  </main>
+
+  <footer class="page-footer">
+    <span>Data is stored only in this browser, on this device.</span>
+    <button id="reset-btn" type="button">Reset this tracker</button>
+  </footer>
+
+  <script src="data/manifest.js"></script>
+  <script src="data/hello-kitty.js"></script>
+  <script src="data/hello-kitty-packs.js"></script>
+  <script src="assets/storage.js"></script>
+  <script src="assets/collections.js"></script>
+  <script src="assets/packs.js"></script>
+  <script src="assets/tracker.js"></script>
+  <script>renderCollectionSwitcher('collection-switcher');</script>
+</body>
+</html>
