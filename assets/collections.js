@@ -61,9 +61,19 @@
           ${!isActive ? '<button type="button" data-action="view">View</button>' : ''}
           <button type="button" data-action="rename">Rename</button>
           <button type="button" data-action="export">Export</button>
-          ${c.id !== 'mine' ? '<button type="button" data-action="delete">Delete</button>' : ''}
+          ${c.imported ? '<button type="button" data-action="merge">Merge into my collection</button>' : ''}
+          ${c.imported ? '<button type="button" data-action="mark-mine">Make this my collection</button>' : ''}
+          <button type="button" data-action="delete">Delete</button>
         </div>
       </div>`;
+  }
+
+  // Which editable collection "merge into my collection" should target: the active one
+  // if it's editable, otherwise the first editable collection, otherwise none.
+  function defaultEditableTarget(collections, activeId) {
+    const active = collections.find((c) => c.id === activeId);
+    if (active && !active.imported) return active;
+    return collections.find((c) => !c.imported) || null;
   }
 
   function renderPanel(el) {
@@ -134,8 +144,46 @@
         const row = btn.closest('.collection-row');
         const name = row.querySelector('[data-display]').textContent;
         if (confirm(`Delete "${name}"? This only removes it from this browser - it won't affect anyone else's copy.`)) {
-          clickeezDeleteCollection(row.dataset.collectionId);
-          renderPanel(el);
+          errorBox.textContent = '';
+          try {
+            clickeezDeleteCollection(row.dataset.collectionId);
+          } catch (e) {
+            errorBox.textContent = e.message || 'Could not delete that collection.';
+            return;
+          }
+          // Full reload: the dashboard's overview stats (dashboard.js) only compute once at
+          // load time and won't notice the active collection changing otherwise.
+          location.reload();
+        }
+      });
+    });
+
+    el.querySelectorAll('[data-action="merge"]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('.collection-row');
+        const sourceId = row.dataset.collectionId;
+        const sourceName = row.querySelector('[data-display]').textContent;
+        const target = defaultEditableTarget(collections, activeId);
+        errorBox.textContent = '';
+        if (!target) {
+          errorBox.textContent = 'No editable collection to merge into - mark a collection as yours first.';
+          return;
+        }
+        if (confirm(`Merge "${sourceName}" into "${target.name}"? This adds its counts on top of what "${target.name}" already has. "${sourceName}" is left as-is.`)) {
+          clickeezMergeCollectionInto(sourceId, target.id);
+          location.reload();
+        }
+      });
+    });
+
+    el.querySelectorAll('[data-action="mark-mine"]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('.collection-row');
+        const id = row.dataset.collectionId;
+        const name = row.querySelector('[data-display]').textContent;
+        if (confirm(`Make "${name}" editable? You'll be able to update its counts directly, just like your own collection.`)) {
+          clickeezMarkCollectionEditable(id);
+          location.reload();
         }
       });
     });

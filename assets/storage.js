@@ -143,9 +143,19 @@ function clickeezRenameCollection(id, newName) {
   clickeezSaveCollections(collections);
 }
 
+// Throws if deleting `id` would leave zero editable (non-imported) collections - you
+// always need at least one collection you can actually edit.
 function clickeezDeleteCollection(id) {
-  if (id === CLICKEEZ_DEFAULT_COLLECTION_ID) return; // never delete your own collection
-  const collections = clickeezRawCollections().filter((c) => c.id !== id);
+  const all = clickeezRawCollections();
+  const target = all.find((c) => c.id === id);
+  if (!target) return;
+  const remainingEditable = all.filter((c) => c.id !== id && !c.imported);
+  if (!target.imported && remainingEditable.length === 0) {
+    throw new Error(
+      "You need at least one editable collection. Mark another collection as yours first, or this would leave you with nothing to track."
+    );
+  }
+  const collections = all.filter((c) => c.id !== id);
   clickeezSaveCollections(collections);
   // Remove its owned.* keys.
   let keys;
@@ -159,8 +169,36 @@ function clickeezDeleteCollection(id) {
     if (key.startsWith(prefix)) clickeezSafeRemove(key);
   });
   if (clickeezGetActiveCollectionId() === id) {
-    clickeezSetActiveCollectionId(CLICKEEZ_DEFAULT_COLLECTION_ID);
+    const fallback = collections.find((c) => !c.imported) || collections[0];
+    clickeezSetActiveCollectionId(fallback ? fallback.id : CLICKEEZ_DEFAULT_COLLECTION_ID);
   }
+}
+
+// Flips a collection from "imported, read-only" to editable in place - lets you adopt
+// an imported snapshot as a collection you can update directly, without touching its data.
+function clickeezMarkCollectionEditable(id) {
+  const collections = clickeezRawCollections();
+  const entry = collections.find((c) => c.id === id);
+  if (!entry) return;
+  entry.imported = false;
+  entry.importedFrom = null;
+  clickeezSaveCollections(collections);
+}
+
+// Adds sourceId's owned counts on top of targetId's (per character). Leaves sourceId
+// untouched - typically used to fold an imported collection into your editable one.
+function clickeezMergeCollectionInto(sourceId, targetId) {
+  if (!sourceId || !targetId || sourceId === targetId) return;
+  (window.CLICKEEZ_MANIFEST || []).forEach((m) => {
+    const data = (window.CLICKEEZ_DATA || {})[m.id];
+    if (!data) return;
+    data.characters.forEach((c) => {
+      const sourceCount = clickeezGetOwnedInCollection(sourceId, m.id, c.id);
+      if (sourceCount <= 0) return;
+      const targetCount = clickeezGetOwnedInCollection(targetId, m.id, c.id);
+      clickeezSetOwnedInCollection(targetId, m.id, c.id, targetCount + sourceCount);
+    });
+  });
 }
 
 function clickeezCreateCollection(name, opts) {
