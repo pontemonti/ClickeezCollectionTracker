@@ -29,12 +29,14 @@ jobs:
           LATEST=${LATEST#v}
           IFS='.' read -r MAJOR MINOR PATCH <<< "$LATEST"
 
-          # Default bump is PATCH. A commit message can request more:
-          #   [major] -> X.0.0   [minor] -> X.Y.0
+          # Default bump is PATCH. A commit message can request more via a trailer line
+          # (its own line, exactly "Version-Bump: minor" or "Version-Bump: major") -
+          # deliberately strict so the words "minor"/"major" appearing anywhere else in
+          # the commit message (e.g. describing this very feature) can't false-trigger it.
           MSG=$(git log -1 --pretty=%B)
-          if echo "$MSG" | grep -qiE '\[major\]'; then
+          if echo "$MSG" | grep -qiE '^Version-Bump:[[:space:]]*major[[:space:]]*$'; then
             MAJOR=$((MAJOR + 1)); MINOR=0; PATCH=0
-          elif echo "$MSG" | grep -qiE '\[minor\]'; then
+          elif echo "$MSG" | grep -qiE '^Version-Bump:[[:space:]]*minor[[:space:]]*$'; then
             MINOR=$((MINOR + 1)); PATCH=0
           else
             PATCH=$((PATCH + 1))

@@ -47,19 +47,21 @@ Every push to `main` is deployed automatically to [clickeez.pontemonti.net](http
 
 ### Controlling the bump size
 
-The default is a PATCH bump. To bump MINOR or MAJOR instead, include a marker anywhere in the commit message you push to `main`:
+Every push bumps **PATCH** by default (`v1.0.0` → `v1.0.1`) — right for small fixes and tweaks. For a bigger change, add a trailer line to the commit message (its own line, exactly `Version-Bump: minor` or `Version-Bump: major` — this exact-line format is deliberate, so the words "minor"/"major" showing up elsewhere in a commit message can't accidentally trigger it):
 
-| Commit message contains | Result |
-|---|---|
-| *(nothing special)* | PATCH bump: `v1.0.0` → `v1.0.1` |
-| `[minor]` | MINOR bump: `v1.0.5` → `v1.1.0` |
-| `[major]` | MAJOR bump: `v1.4.2` → `v2.0.0` |
+| When to use | Trailer | Result |
+|---|---|---|
+| Bug fixes, small tweaks, copy/content changes *(the default — nothing to add)* | — | PATCH: `v1.0.0` → `v1.0.1` |
+| A new feature, or adding a new series/tracker | `Version-Bump: minor` | MINOR: `v1.0.5` → `v1.1.0` |
+| A breaking change (e.g. changed export/import format, removed a feature) | `Version-Bump: major` | MAJOR: `v1.4.2` → `v2.0.0` |
 
 Example:
 ```bash
-git commit -m "Redesign the buying guide layout [minor]"
+git commit -m "$(printf 'Add Winter Holiday 2 series\n\nVersion-Bump: minor')"
 git push
 ```
+
+If you forget to add the trailer for a change that deserved MINOR/MAJOR, it's not a big deal — just push a follow-up commit with the trailer (or push a manual tag, below) to correct it going forward.
 
 ### Manual tags still work
 
