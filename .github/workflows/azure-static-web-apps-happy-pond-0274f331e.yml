@@ -19,6 +19,13 @@ jobs:
         with:
           submodules: true
           lfs: false
+          fetch-depth: 0 # full history, so `git describe` can see tags
+      - name: Generate version info
+        run: |
+          VERSION=$(git describe --tags --always --dirty 2>/dev/null || echo "dev")
+          BUILT_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          printf '{"version": "%s", "builtAt": "%s", "commit": "%s"}\n' "$VERSION" "$BUILT_AT" "${GITHUB_SHA:0:7}" > version.json
+          cat version.json
       - name: Build And Deploy
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1

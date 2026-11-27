@@ -977,3 +977,8 @@ footer.page-footer button {
   font-size: 0.78rem;
   padding: 0;
 }
+
+footer.page-footer .app-version {
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
