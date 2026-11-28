@@ -33,6 +33,10 @@ Then open `http://localhost:8000`.
 
 All collection data (what you own) is stored only in the browser's `localStorage`, on that device — nothing is sent anywhere.
 
+## Analytics
+
+Every page includes the [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) beacon script, so page-view/visitor counts are visible at [dash.cloudflare.com](https://dash.cloudflare.com) under Web Analytics. It's cookie-free and doesn't involve moving DNS to Cloudflare — it's just a `<script>` tag tied to the site's token. It only tracks page views; it doesn't see any collection data (that never leaves `localStorage`).
+
 ## Deployment & versioning
 
 Every push to `main` is deployed automatically to [clickeez.pontemonti.net](https://clickeez.pontemonti.net) by `.github/workflows/azure-static-web-apps-happy-pond-0274f331e.yml` (Azure Static Web Apps).
