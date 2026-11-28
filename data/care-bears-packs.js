@@ -67,6 +67,12 @@ window.CLICKEEZ_PACKS['care-bears'] = {
           display: [24, 7, 10, 15],
           pulls: [{ pool: [13, 5, 21], bonusCharms: ['c4'] }],
         },
+        {
+          id: '7pack-c',
+          display: [1, 22, 14, 8],
+          pulls: [{ pool: [7, 5, 16], bonusCharms: ['c2']},
+                  {pool: [27, 25, 10], bonusCharms: ['c1']}],
+        }
       ],
     },
   ],
