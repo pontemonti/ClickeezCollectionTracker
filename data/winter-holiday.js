@@ -4,7 +4,6 @@ window.CLICKEEZ_DATA = window.CLICKEEZ_DATA || {};
 window.CLICKEEZ_DATA['winter-holiday'] = {
   id: 'winter-holiday',
   title: 'Winter Holiday',
-  guideImage: 'collection-sheets/winter-holiday-scan.jpg',
   imageDir: 'assets/img/winter-holiday',
   characters: [
     { id: 173, name: 'HotChoccy<3', theme: 'Winter Wonders', rarity: 'common' },

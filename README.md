@@ -28,8 +28,18 @@ Then open `http://localhost:8000`.
 
 ## Data
 
-- `data/*.js` — character lists per series, transcribed from fan-photographed collector's guides (see [collection-sheets/SOURCES.md](collection-sheets/SOURCES.md)).
+- `data/*.js` — character lists per series, transcribed from the user's own scans of the manufacturer's collector's-guide inserts (see [collection-sheets/SOURCES.md](collection-sheets/SOURCES.md)).
 - `data/*-packs.js` — pack/box sourcing data (which characters are guaranteed vs. random "mystery pulls" in each pack type), built up from community cheat sheets and/or personal pack-opening records. Not official and not guaranteed complete.
+
+## Copyright note
+
+`assets/img/<series>/` holds small, cropped single-character images used so the UI can show
+what each piece looks like — kept in this repo. The full collector's-guide scans and cheat
+sheets those were cropped from are **not** in this repo (or on the live site) since they
+reproduce entire pages of manufacturer print material rather than just a single character;
+see [collection-sheets/SOURCES.md](collection-sheets/SOURCES.md) for details. Product and
+character names (Clickeez, Care Bears, Hello Kitty, etc.) belong to their respective owners
+and are used here only to describe this fan-made, non-commercial tracker.
 
 All collection data (what you own) is stored only in the browser's `localStorage`, on that device — nothing is sent anywhere.
 

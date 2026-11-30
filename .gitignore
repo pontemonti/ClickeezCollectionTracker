@@ -1,2 +1,8 @@
 .DS_Store
 version.json
+
+# Full scans of manufacturer collector's-guide inserts/cheat sheets - these reproduce
+# whole pages of copyrighted print material, unlike the small per-character crops in
+# assets/img/, so they're kept locally only, not in this repo. See collection-sheets/SOURCES.md.
+collection-sheets/*.jpg
+collection-sheets/*.jpeg

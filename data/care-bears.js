@@ -3,7 +3,6 @@ window.CLICKEEZ_DATA = window.CLICKEEZ_DATA || {};
 window.CLICKEEZ_DATA['care-bears'] = {
   id: 'care-bears',
   title: 'Care Bears',
-  guideImage: 'collection-sheets/care-bears-scan.jpg',
   imageDir: 'assets/img/care-bears',
   characters: [
     // Common

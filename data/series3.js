@@ -3,7 +3,6 @@ window.CLICKEEZ_DATA = window.CLICKEEZ_DATA || {};
 window.CLICKEEZ_DATA.series3 = {
   id: 'series3',
   title: 'Series 3: Bubble Pops',
-  guideImage: 'collection-sheets/series3-scan.jpg',
   imageDir: 'assets/img/series3',
   characters: [
     // Magical Glow

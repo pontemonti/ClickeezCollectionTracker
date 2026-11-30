@@ -1,11 +1,18 @@
 # Collection sheet sources
 
+The scan images described below are **not checked into this repo** (see `.gitignore`) —
+they're full-page reproductions of manufacturer collector's-guide inserts and community
+cheat sheets, which is a meaningfully different copyright situation from the small
+per-character crops in `assets/img/<series>/` used by the trackers (those are kept, and
+are the only character images in this repo). The scans are kept locally only, for
+reference if the transcribed data in `data/*.js` ever needs rechecking.
+
 ## Primary source: the user's own scans
 
 The four `*-scan.jpg` files are scans of the user's own physical collector's guide inserts.
-These are the current source of truth for all four trackers' character data and portrait
-images (`assets/img/<series>/`, built by `scripts/crop_*.py`) — flat, evenly lit, and complete,
-unlike the fan photos below.
+These are the source of truth for all four trackers' character data and portrait images
+(`assets/img/<series>/`, built by `scripts/crop_*.py`) — flat, evenly lit, and complete,
+unlike the fan photos below (which have been deleted; see below).
 
 - **series3-scan.jpg** — Series 3 "Bubble Pops", full guide.
 - **hello-kitty-scan.jpg** — Hello Kitty & Friends, full guide.
@@ -13,18 +20,6 @@ unlike the fan photos below.
   characters, not 20 — the "scanned the guide" correction that fixed `data/care-bears.js`).
 - **winter-holiday-scan.jpg** — Winter Holiday, full guide (confirmed only 5 characters,
   no limited edition, and the full name of #176 is "GINGER").
-
-## Superseded: fan photos from r/clickeez
-
-Kept for reference only — no longer used by the trackers. These were the original source
-before the user scanned their own guides, and had real gaps (Care Bears was missing a
-whole row of 5 characters; Winter Holiday's guide was partly obscured by figures sitting
-on top of it in the photo).
-
-- **series3-collectors-guide.jpg** — Source: https://www.reddit.com/r/clickeez/ (post titled "Checklists")
-- **hello-kitty-collectors-guide.jpg** — Source: https://www.reddit.com/r/clickeez/ (post titled "Sanrio Clickeez checklist! (Req)")
-- **care-bears-collectors-guide.jpg** — Source: https://www.reddit.com/r/clickeez/ (post titled "Care Bear clickeez checklist! + my pulls from the three pack")
-- **winter-holiday-collectors-guide.jpg** — Source: https://www.reddit.com/r/clickeez/ (post titled "holiday trade")
 
 ## Pack "cheat sheets" (which box gets you which character)
 
@@ -40,3 +35,10 @@ identified them directly: #3 is #163, #4 is #158, #7 is #153, #10 is #157.
 - **series3-cheatsheet-2pack.jpg** — 2-Pack: display + 1 mystery pull, 12 known box variants.
 - **series3-cheatsheet-5pack.jpg** — 5-Pack: 3 display pieces + 2 mystery pulls, 5 known box variants.
 - **series3-cheatsheet-12pack.jpg** — 12-Pack: 7 display pieces + 2 mystery pulls, 2 known box variants.
+
+## Removed: fan photos from r/clickeez
+
+Four `*-collectors-guide.jpg` files (one per series) and an unused `IMG_0191.jpeg` were
+previously kept here for reference — photos other Reddit users posted to r/clickeez, already
+superseded by the user's own scans above and unused by the trackers. Someone else's photos,
+no longer needed, so they've been deleted rather than kept even locally.

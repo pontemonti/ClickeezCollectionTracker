@@ -3,7 +3,6 @@ window.CLICKEEZ_DATA = window.CLICKEEZ_DATA || {};
 window.CLICKEEZ_DATA['hello-kitty'] = {
   id: 'hello-kitty',
   title: 'Hello Kitty & Friends',
-  guideImage: 'collection-sheets/hello-kitty-scan.jpg',
   imageDir: 'assets/img/hello-kitty',
   characters: [
     // Pretty Pastels

@@ -220,10 +220,6 @@
     });
   }
 
-  if (data.guideImage) {
-    document.getElementById('guide-link').href = data.guideImage;
-  }
-
   // Exposed so the buying guide's own +/- buttons (assets/packs.js) can refresh the whole
   // page - main grid, stats, badges - after a change, not just its own section.
   window.clickeezRerender = render;

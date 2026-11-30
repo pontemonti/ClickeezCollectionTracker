@@ -14,7 +14,6 @@ window.CLICKEEZ_PACKS.series3 = {
       id: '2pack',
       label: '2-Pack',
       description: '1 guaranteed display piece + 1 mystery pull',
-      guideImage: 'collection-sheets/series3-cheatsheet-2pack.jpg',
       boxes: [
         { id: '2pack-a', display: [105], pulls: [[127], [168]] },
         { id: '2pack-b', display: [109], pulls: [[114], [121]] },
@@ -34,7 +33,6 @@ window.CLICKEEZ_PACKS.series3 = {
       id: '5pack',
       label: '5-Pack',
       description: '3 guaranteed display pieces + 2 mystery pulls',
-      guideImage: 'collection-sheets/series3-cheatsheet-5pack.jpg',
       boxes: [
         { id: '5pack-a', display: [147, 137, 111], pulls: [[118, 123], [145, 152]] },
         { id: '5pack-b', display: [107, 131, 122], pulls: [[130, 141], [170, 104]] },
@@ -47,7 +45,6 @@ window.CLICKEEZ_PACKS.series3 = {
       id: '12pack',
       label: '12-Pack',
       description: '7 guaranteed display pieces + 2 mystery pulls',
-      guideImage: 'collection-sheets/series3-cheatsheet-12pack.jpg',
       boxes: [
         {
           id: '12pack-a',
